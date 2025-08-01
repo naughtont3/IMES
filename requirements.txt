@@ -1,0 +1,16 @@
+alicat
+pyqt5
+pyqt5-sip
+pyqtchart
+pyusb
+pywinusb
+sip
+numpy
+pandas
+pyyaml
+matplotlib
+seabreeze
+pyvisa
+pymeasure
+scipy
+nidaqmx

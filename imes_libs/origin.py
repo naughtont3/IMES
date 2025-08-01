@@ -46,7 +46,8 @@ import glob
 
 # get path of data folder
 #data_folder = sys.argv[1]
-data_folder = 'C:\\Users\\a6q\\imes_python\\measurement_data'
+#data_folder = 'C:\\Users\\a6q\\imes_python\\measurement_data'
+data_folder = '/Users/3t4/projects/intersect/eco-neti/autoflows/IMES/measurement_data'
 
 
 

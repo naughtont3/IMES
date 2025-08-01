@@ -51,7 +51,7 @@ Created on Fri Jan 25 11:29:05 2019
 
 import time
 import numpy as np
-import pywinusb.hid as hid
+#import pywinusb.hid as hid
 import threading
 import struct
 import matplotlib.pyplot as plt
@@ -113,10 +113,11 @@ def sark_open():
     """
     target_vendor_id = 0x0483
     target_product_id = 0x5750
-    filter = hid.HidDeviceFilter(vendor_id=target_vendor_id,
-                                 product_id=target_product_id)
-
-    device = filter.get_devices()[0]
+#    filter = hid.HidDeviceFilter(vendor_id=target_vendor_id,
+#                                 product_id=target_product_id)
+#
+#    device = filter.get_devices()[0]
+    device = []
     if not device:
         return
     else:

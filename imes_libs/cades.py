@@ -12,7 +12,8 @@ Created on Tue Jan 15 17:33:40 2019
 
 
 def open_ssh_tunnel(cades_ip='172.22.5.231',
-                    key_file_path='C:\\Users\\a6q\\tf-container.pem'):
+                    key_file_path='/Users/3t4/projects/intersect/eco-neti/autoflows/IMES/tf-container.pem'):
+                    #key_file_path='C:\\Users\\a6q\\tf-container.pem'):
     '''Open a connection to ORNL CADES virtual machine using the CADES
     IP address and a path to the .pem private key file for the CADES instance.
     Example inputs:

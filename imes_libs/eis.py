@@ -7,7 +7,8 @@ Created on Fri Mar 15 13:28:19 2019
 @author: ericmuckley@gmail.com
 """
 
-import visa
+#import visa
+import pyvisa as visa      # ← GOOD: always the PyVISA module
 import time
 import numpy as np
 import pandas as pd

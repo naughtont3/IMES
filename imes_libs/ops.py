@@ -13,11 +13,12 @@ Created on Mon Feb  4 10:37:07 2019
 
 import os
 import time
-import visa
+#import visa
+import pyvisa as visa      # ← GOOD: always the PyVISA module
 import subprocess
 import numpy as np
 import inspect
-import pywinusb.hid as hid
+#import pywinusb.hid as hid
 from PyQt5.QtWidgets import QLabel, QComboBox, QLineEdit, QSlider
 from PyQt5.QtWidgets import QSpinBox, QDoubleSpinBox, QCheckBox, QRadioButton
 from PyQt5.QtCore import QSettings
@@ -78,9 +79,10 @@ def list_devices(ops_dict):
     # get SARK devices
     target_vendor_id = 0x0483
     target_product_id = 0x5750
-    filter = hid.HidDeviceFilter(vendor_id=target_vendor_id,
-                                 product_id=target_product_id)
-    sark_devs = filter.get_devices()
+#    filter = hid.HidDeviceFilter(vendor_id=target_vendor_id,
+#                                 product_id=target_product_id)
+#    sark_devs = filter.get_devices()
+    sark_devs = ["A", "B"]
     ops_dict['output_box'].append('VISA DEVS: '+str(visa_devs))
     ops_dict['output_box'].append('SARK DEVS: '+str(sark_devs))
 
@@ -252,7 +254,8 @@ def create_report(ops_dict):
     # designate name of internal Origin script to run when origin opens
     # this should be located in Origin User Files folder
     # internal_origin_script = 'C:\\Users\\a6q\\imes_python\\imes_libs\\internal_origin_script.py' 
-    internal_origin_script = 'C:\\Users\\a6q\\Origin_user_files\\internal_origin_script.py'
+    #internal_origin_script = 'C:\\Users\\a6q\\Origin_user_files\\internal_origin_script.py'
+    internal_origin_script = '/Users/3t4/projects/intersect/eco-neti/autoflows/IMES/internal_origin_script.py'
     # designate data folder to look in, and most recent experiment date
     # data_folder = 'C:\\Users\\a6q\\imes_python\\measurement_data'
     data_folder = os.path.normpath(ops_dict['save_file_dir'])
@@ -284,10 +287,12 @@ if __name__ == '__main__':
     # designate name of internal Origin script to run when origin opens
     # this should be located in Origin User Files folder
     #internal_origin_script = 'C:\\Users\\Ivan\\Documents\\OriginLab\\User Files\\internal_origin_script.py'
-    internal_origin_script = 'C:\\Users\\a6q\\Origin_user_files\\internal_origin_script.py'
+    #internal_origin_script = 'C:\\Users\\a6q\\Origin_user_files\\internal_origin_script.py'
+    internal_origin_script = '/Users/3t4/projects/intersect/eco-neti/autoflows/IMES/internal_origin_script.py'
 
     data_folder = os.path.normpath(
-            'C:\\Users\\a6q\\imes_python\\measurement_data')
+            '/Users/3t4/projects/intersect/eco-neti/autoflows/IMES/measurement_data')
+            #'C:\\Users\\a6q\\imes_python\\measurement_data')
     # exp_start_time = '2019-03-19_12-23_'
     exp_start_time = '2019-03-22_18-55_'
 

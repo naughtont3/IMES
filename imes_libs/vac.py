@@ -13,7 +13,8 @@ Created on Mon Apr 22 13:12:13 2019
 """
 
 import time
-import visa
+#import visa
+import pyvisa as visa      # ← GOOD: always the PyVISA module
 import serial
 import datetime
 import numpy as np
